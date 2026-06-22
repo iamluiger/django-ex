@@ -13,4 +13,4 @@ RUN pip install -U "pip>=19.3.1" && \
     python manage.py migrate
 
 # Run the application
-CMD python manage.py runserver 0.0.0.0:8080
+CMD gunicorn --bind 0.0.0.0:8080 wsgi:application
